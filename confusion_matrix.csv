@@ -1,0 +1,5 @@
+Predicted,Actual,Count
+Did not survive,Did not survive,97
+Did not survive,Survived,21
+Survived,Did not survive,13
+Survived,Survived,48

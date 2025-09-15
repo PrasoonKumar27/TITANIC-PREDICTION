@@ -1,0 +1,10 @@
+Category,Total_Passengers,Survivors,Survival_Rate
+Overall,891,342,0.384
+Female,314,233,0.742
+Male,577,109,0.189
+1st Class,216,136,0.63
+2nd Class,184,87,0.473
+3rd Class,491,119,0.242
+Children (<16),83,48,0.578
+Adults (16-60),630,246,0.39
+Seniors (>60),52,16,0.308

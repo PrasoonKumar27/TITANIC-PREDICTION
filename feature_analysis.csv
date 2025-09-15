@@ -1,0 +1,10 @@
+Feature,Coefficient,Abs_Coefficient
+sex_encoded,-1.2541,1.2541
+pclass,-0.8491,0.8491
+age,-0.4791,0.4791
+is_alone,-0.2941,0.2941
+sibsp,-0.2818,0.2818
+family_size,-0.2262,0.2262
+embarked_encoded,-0.1613,0.1613
+fare,0.084,0.084
+parch,-0.0723,0.0723

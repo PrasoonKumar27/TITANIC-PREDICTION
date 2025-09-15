@@ -1,0 +1,6 @@
+Model,Test_Accuracy,CV_Mean,CV_Std,ROC_AUC
+Logistic Regression,0.8101,0.7964,0.0224,0.8586
+Support Vector Machine,0.8101,0.8231,0.0138,0.8444
+K-Nearest Neighbors,0.8101,0.8105,0.0282,0.8396
+Random Forest,0.8045,0.7922,0.0366,0.8337
+Decision Tree,0.7877,0.7908,0.0261,0.7744

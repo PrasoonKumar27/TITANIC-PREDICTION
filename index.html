@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic Survival Analysis - Data Science Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="dashboard-header">
+            <h1>Titanic Survival Analysis</h1>
+            <p class="subtitle">Complete Data Science Project using Python, Pandas, NumPy, Seaborn, Matplotlib, and Scikit-learn</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="overview">Dataset Overview</button>
+            <button class="tab-btn" data-tab="analysis">Exploratory Analysis</button>
+            <button class="tab-btn" data-tab="models">Machine Learning Models</button>
+            <button class="tab-btn" data-tab="predictions">Interactive Predictions</button>
+        </nav>
+
+        <!-- Tab Content -->
+        <main class="tab-content">
+            <!-- Dataset Overview Tab -->
+            <section id="overview" class="tab-panel active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Passengers</h3>
+                        <div class="stat-number" id="total-passengers">891</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Survivors</h3>
+                        <div class="stat-number" id="survivors">342</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Overall Survival Rate</h3>
+                        <div class="stat-number" id="survival-rate">38.4%</div>
+                    </div>
+                </div>
+
+                <div class="overview-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Survival by Passenger Class</h3>
+                            <div class="class-survival">
+                                <div class="class-item">
+                                    <span class="class-label">1st Class</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" data-rate="63.0"></div>
+                                    </div>
+                                    <span class="rate-label">63.0%</span>
+                                </div>
+                                <div class="class-item">
+                                    <span class="class-label">2nd Class</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" data-rate="47.3"></div>
+                                    </div>
+                                    <span class="rate-label">47.3%</span>
+                                </div>
+                                <div class="class-item">
+                                    <span class="class-label">3rd Class</span>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" data-rate="24.2"></div>
+                                    </div>
+                                    <span class="rate-label">24.2%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Demographics Summary</h3>
+                            <table class="summary-table">
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Total</th>
+                                        <th>Survived</th>
+                                        <th>Rate</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="demographics-table">
+                                    <!-- Populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exploratory Analysis Tab -->
+            <section id="analysis" class="tab-panel">
+                <div class="analysis-grid">
+                    <div class="card chart-card">
+                        <div class="card__body">
+                            <h3>Survival Rate by Gender</h3>
+                            <canvas id="genderChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card chart-card">
+                        <div class="card__body">
+                            <h3>Survival Rate by Class</h3>
+                            <canvas id="classChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card chart-card">
+                        <div class="card__body">
+                            <h3>Age Distribution</h3>
+                            <canvas id="ageChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card chart-card">
+                        <div class="card__body">
+                            <h3>Family Size vs Survival</h3>
+                            <canvas id="familyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Machine Learning Models Tab -->
+            <section id="models" class="tab-panel">
+                <div class="models-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Model Performance Comparison</h3>
+                            <div class="best-model-highlight">
+                                <div class="status status--success">Best Model: Support Vector Machine</div>
+                                <p>Cross-validation accuracy: 82.31% ± 1.38%</p>
+                            </div>
+                            <table class="model-table">
+                                <thead>
+                                    <tr>
+                                        <th>Model</th>
+                                        <th>Test Accuracy</th>
+                                        <th>CV Mean</th>
+                                        <th>CV Std</th>
+                                        <th>ROC AUC</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="model-performance-table">
+                                    <!-- Populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card chart-card">
+                        <div class="card__body">
+                            <h3>Feature Importance (Logistic Regression)</h3>
+                            <canvas id="featureChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Confusion Matrix</h3>
+                            <div class="confusion-matrix">
+                                <div class="matrix-header">
+                                    <div></div>
+                                    <div class="predicted-label">Predicted</div>
+                                </div>
+                                <div class="matrix-content">
+                                    <div class="actual-label">Actual</div>
+                                    <div class="matrix-grid">
+                                        <div class="matrix-labels">
+                                            <div></div>
+                                            <div>Did not survive</div>
+                                            <div>Survived</div>
+                                        </div>
+                                        <div class="matrix-values">
+                                            <div>Did not survive</div>
+                                            <div class="matrix-cell true-negative">97</div>
+                                            <div class="matrix-cell false-positive">13</div>
+                                            <div>Survived</div>
+                                            <div class="matrix-cell false-negative">21</div>
+                                            <div class="matrix-cell true-positive">48</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="model-metrics">
+                                <div class="metric">
+                                    <span class="metric-label">Precision:</span>
+                                    <span class="metric-value">78.7%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Recall:</span>
+                                    <span class="metric-value">69.6%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">F1-Score:</span>
+                                    <span class="metric-value">73.8%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Predictions Tab -->
+            <section id="predictions" class="tab-panel">
+                <div class="prediction-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Passenger Information</h3>
+                            <form id="prediction-form">
+                                <div class="form-group">
+                                    <label class="form-label" for="passenger-class">Passenger Class</label>
+                                    <select id="passenger-class" class="form-control">
+                                        <option value="1">1st Class</option>
+                                        <option value="2">2nd Class</option>
+                                        <option value="3" selected>3rd Class</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="gender">Gender</label>
+                                    <select id="gender" class="form-control">
+                                        <option value="0">Female</option>
+                                        <option value="1" selected>Male</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="age">Age: <span id="age-value">30</span></label>
+                                    <input type="range" id="age" min="0" max="100" value="30" class="slider">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="siblings">Siblings/Spouses: <span id="siblings-value">0</span></label>
+                                    <input type="range" id="siblings" min="0" max="8" value="0" class="slider">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="parents">Parents/Children: <span id="parents-value">0</span></label>
+                                    <input type="range" id="parents" min="0" max="6" value="0" class="slider">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="fare">Fare: $<span id="fare-value">50</span></label>
+                                    <input type="range" id="fare" min="0" max="500" value="50" class="slider">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="embarked">Embarkation Port</label>
+                                    <select id="embarked" class="form-control">
+                                        <option value="0">Cherbourg</option>
+                                        <option value="1">Queenstown</option>
+                                        <option value="2" selected>Southampton</option>
+                                    </select>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Survival Prediction</h3>
+                            <div class="prediction-result">
+                                <div class="probability-display">
+                                    <div class="probability-circle">
+                                        <span id="probability-text">45%</span>
+                                    </div>
+                                    <div class="probability-label" id="prediction-label">Unlikely to Survive</div>
+                                </div>
+                                
+                                <div class="contributing-factors">
+                                    <h4>Key Contributing Factors</h4>
+                                    <div id="factors-list">
+                                        <!-- Populated by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
